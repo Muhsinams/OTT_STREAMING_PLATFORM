@@ -1,0 +1,38 @@
+<%- include('partials/header', { title: 'Add Movie - OTT Platform' }) %>
+<%- include('partials/navbar') %>
+<div class="dashboard-container" style="background-color: #121212; min-height: 100vh; padding: 2rem 0;">
+    <div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header">
+      <h5 class="mb-0">Add New Movie</h5>
+    </div>
+    <div class="card-body">
+      <form action="/addmovie" method="POST" enctype="multipart/form-data">
+        <div class="mb-3">
+          <label for="title" class="form-label">Movie Title</label>
+          <input type="text" class="form-control" id="title" name="title" placeholder="Enter movie title" required>
+        </div>
+        <div class="mb-3">
+          <label for="description" class="form-label">Description</label>
+          <textarea class="form-control" id="description" name="description" rows="4" placeholder="Enter movie description" required></textarea>
+        </div>
+        <div class="mb-3">
+          <label for="thumbnail" class="form-label">Thumbnail Image</label>
+          <input type="file" class="form-control" id="thumbnail" name="thumbnail" accept="image/*" required>
+        </div>
+        <div class="mb-3">
+          <label for="video" class="form-label">Movie Video</label>
+          <input type="file" class="form-control" id="video" name="video" accept="video/*" required>
+        </div>
+        <div class="d-flex justify-content-end">
+          <a href="/dashboard" class="btn btn-secondary me-2">Cancel</a>
+          <button type="submit" class="btn btn-success">Save Movie</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<%- include('partials/footer') %>

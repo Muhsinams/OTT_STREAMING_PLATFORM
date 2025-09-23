@@ -1,0 +1,216 @@
+/* ================= GLOBAL STYLES ================= */
+/* Universal background theme */
+body {
+  background-color: #121212 !important; /* Dark background */
+  color: #f8f9fa; /* Light text */
+  min-height: 100vh;
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* Dashboard background */
+.dashboard-container {
+  background-color: #121212;
+  min-height: 100vh;
+  padding: 2rem 0;
+}
+
+/* ================= UNIVERSAL CARD ================= */
+.universal-card,
+.app-card {
+  background: rgba(30, 30, 30, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+  color: #fff;
+  width: 100%;
+  max-width: 500px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.6s forwards;
+}
+
+.universal-card:hover,
+.app-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.7);
+}
+
+.universal-card h1,
+.app-card h1 {
+  font-weight: 700;
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+/* ================= HEADINGS ================= */
+h1, h2, h5 {
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(90deg, #ff4d4d, #ffcc00, #00ccff, #6a11cb);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #fff; /* fallback for Firefox/others */
+  letter-spacing: 1px;
+  text-shadow: 0 0 8px rgba(255,255,255,0.15);
+  animation: gradientShift 5s infinite alternate;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+/* ================= BUTTONS ================= */
+.btn {
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-weight: 600;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  border: 2px solid #ccc;
+}
+
+.btn:hover {
+  transform: scale(1.07);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.6), 
+              0 0 20px rgba(255,255,255,0.2);
+}
+
+/* Gradient Buttons */
+.btn-gradient {
+  background: linear-gradient(45deg, #ff9800, #ff5722);
+  color: #fff;
+  border: 2px solid #ff9800;
+  border-radius: 8px;
+  font-weight: 600;
+  padding: 10px 0;
+}
+.btn-gradient:hover {
+  background: linear-gradient(45deg, #ff5722, #ff9800);
+  border-color: #ff5722;
+  transform: scale(1.03);
+}
+
+/* Primary & Success Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  border: 2px solid #2575fc;
+  color: #fff;
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #2575fc, #6a11cb);
+  border-color: #fff;
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #00b09b, #96c93d);
+  border: 2px solid #00b09b;
+  color: #fff;
+}
+.btn-success:hover {
+  background: linear-gradient(135deg, #96c93d, #00b09b);
+  border-color: #fff;
+}
+
+.btn-custom {
+  background: linear-gradient(45deg, #ff4d4d, #ffcc00);
+  border: 2px solid #ff4d4d;
+  padding: 14px 45px;
+  font-size: 1.1rem;
+  border-radius: 50px;
+  font-weight: bold;
+  transition: all 0.4s ease-in-out;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+.btn-custom:hover {
+  background: linear-gradient(45deg, #ffcc00, #ff4d4d);
+  transform: scale(1.08) rotate(-1deg);
+  border-color: #fff;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.6),
+              0 0 20px rgba(255, 76, 76, 0.6);
+}
+
+/* ================= INPUTS ================= */
+.form-control {
+  border-radius: 10px;
+  padding: 12px;
+  border: 1px solid #444;
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+  transition: all 0.3s ease-in-out;
+}
+
+.form-control:focus {
+  border-color: #00ccff;
+  background: rgba(255,255,255,0.1);
+  box-shadow: 0 0 10px rgba(0, 200, 255, 0.7);
+  outline: none;
+}
+
+.form-control::placeholder {
+  color: rgba(255,255,255,0.6);
+}
+
+.form-control:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+.universal-card .form-control,
+.app-card .form-control,
+.custom-input {
+  background-color: #1e1e1e;
+  border: 1px solid #555;
+  color: #fff;
+}
+
+.custom-input:focus {
+  border-color: #ff9800;
+  box-shadow: 0 0 0 0.2rem rgba(255, 152, 0, 0.25);
+  background-color: #2a2a2a;
+  color: #fff;
+}
+
+/* ================= TABLES ================= */
+.table {
+  background-color: rgba(0,0,0,0.3);
+  color: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.table thead {
+  background-color: rgba(255,255,255,0.1);
+  color: #fff;
+}
+
+.table-hover tbody tr:hover {
+  background-color: rgba(255,126,95,0.2);
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+/* ================= SCROLLBAR ================= */
+body::-webkit-scrollbar {
+  width: 8px;
+}
+body::-webkit-scrollbar-thumb {
+  background: rgba(255, 126, 95, 0.5);
+  border-radius: 4px;
+}

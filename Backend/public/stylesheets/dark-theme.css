@@ -1,0 +1,48 @@
+/* Global dark theme */
+body {
+  background: linear-gradient(135deg, #141e30, #243b55);
+  color: #ffffff;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* Centering utility */
+.centered-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* Card design */
+.card {
+  background: rgba(30, 30, 30, 0.95);
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+/* Buttons – all buttons get border */
+.btn {
+  border: 2px solid #fff !important;
+  border-radius: 30px !important;
+  font-weight: bold !important;
+  transition: all 0.3s ease !important;
+}
+
+/* Gradient button */
+.btn-gradient {
+  background: linear-gradient(135deg, #ff416c, #ff4b2b) !important;
+  color: #fff !important;
+}
+
+.btn-gradient:hover {
+  background: linear-gradient(135deg, #ff4b2b, #ff416c) !important;
+  transform: scale(1.03);
+  box-shadow: 0 6px 15px rgba(255, 65, 108, 0.6);
+  border-color: #ffebeb !important;
+}

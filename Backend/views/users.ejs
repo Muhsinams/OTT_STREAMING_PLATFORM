@@ -1,0 +1,110 @@
+<%- include('partials/header', { title: 'Users - OTT Platform' }) %>
+<%- include('partials/navbar') %>
+
+<div class="dashboard-container" style="background-color: #121212; min-height: 100vh; padding: 2rem 0;">
+  <div class="container my-4">
+    <div class="card shadow-lg border-0 rounded-3 hover-card">
+      <div class="card-header bg-gradient-primary text-white rounded-top d-flex justify-content-between align-items-center">
+        <h5 class="mb-0"><i class="bi bi-people me-2"></i> User Management</h5>
+        <form class="d-flex" id="searchForm">
+          <input type="text" class="form-control form-control-sm me-2" placeholder="Search User..." name="search" value="<%= searchQuery || '' %>">
+          <button type="submit" class="btn btn-light btn-sm"><i class="bi bi-search"></i> Search</button>
+        </form>
+      </div>
+
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0 text-center">
+            <thead class="table-dark">
+              <tr>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th class="text-end">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (users && users.length > 0) { %>
+                <% users.forEach(user => { %>
+                  <tr data-user-id="<%= user._id %>">
+                    <td class="fw-semibold"><%= user.username %></td>
+                    <td><%= user.email %></td>
+                    <td>
+                      <% if (user.is_blocked) { %>
+                        <span class="badge bg-danger">Blocked</span>
+                      <% } else { %>
+                        <span class="badge bg-success">Active</span>
+                      <% } %>
+                    </td>
+                    <td class="text-end">
+                      <button class="btn btn-sm me-1 toggle-block <%= user.is_blocked ? 'btn-success' : 'btn-danger' %>">
+                        <%= user.is_blocked ? 'Unblock' : 'Block' %>
+                      </button>
+                      <a href="/viewhistory/<%= user._id %>" class="btn btn-info btn-sm">View History</a>
+                    </td>
+                  </tr>
+                <% }) %>
+              <% } else { %>
+                <tr>
+                  <td colspan="4" class="text-center">No users found.</td>
+                </tr>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div class="card-footer bg-light">
+        <%- include('partials/pagination', { currentPage: currentPage, totalPages: totalPages }) %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AJAX for Block/Unblock -->
+<script>
+  document.querySelectorAll(".toggle-block").forEach(button => {
+    button.addEventListener("click", async () => {
+      const row = button.closest("tr");
+      const userId = row.getAttribute("data-user-id");
+      const statusCell = row.querySelector("td:nth-child(3) span");
+
+      try {
+        const res = await fetch(`/users/toggleBlock/${userId}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" }
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          if (data.is_blocked) {
+            button.textContent = "Unblock";
+            button.classList.remove("btn-danger");
+            button.classList.add("btn-success");
+            statusCell.textContent = "Blocked";
+            statusCell.classList.remove("bg-success");
+            statusCell.classList.add("bg-danger");
+          } else {
+            button.textContent = "Block";
+            button.classList.remove("btn-success");
+            button.classList.add("btn-danger");
+            statusCell.textContent = "Active";
+            statusCell.classList.remove("bg-danger");
+            statusCell.classList.add("bg-success");
+          }
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Failed to toggle block status.");
+      }
+    });
+  });
+
+  // Optional: handle search form submission
+  document.getElementById('searchForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const query = this.search.value.trim();
+    window.location.href = `/users?search=${encodeURIComponent(query)}`;
+  });
+</script>

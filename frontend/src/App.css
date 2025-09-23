@@ -1,0 +1,97 @@
+/* App.css */
+
+/* Entire page dark theme */
+body {
+  background-color: #121212;  /* Dark background */
+  color: #f8f9fa;             /* Light text */
+  min-height: 100vh;          /* Cover full viewport height */
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* Ensure React root fills screen */
+#root {
+  min-height: 100vh;
+}
+
+/* Optional: style links and buttons */
+a {
+  color: #f8f9fa;
+  text-decoration: none;
+}
+
+button {
+  background-color: #1f1f1f;
+  color: #f8f9fa;
+  border: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #333;
+}
+/* MyAccount page styling */
+.myaccount-page {
+  background-color: #121212; /* Dark page background */
+  color: #f8f9fa;
+  padding: 2rem 1rem;
+}
+
+.myaccount-card {
+  background-color: #1e1e1e; /* Dark card */
+  color: #f8f9fa;
+  width: 100%;
+  max-width: 450px; /* Responsive width */
+  border-radius: 12px;
+  padding: 2rem;
+}
+
+.myaccount-card .form-control {
+  background-color: #2b2b2b; /* Dark input background */
+  color: #f8f9fa;
+  border: 1px solid #444;
+}
+
+.myaccount-card .form-control:focus {
+  background-color: #2b2b2b;
+  color: #f8f9fa;
+  border-color: #6c63ff;
+  box-shadow: none;
+}
+
+.myaccount-card .btn-primary {
+  background-color: #6c63ff;
+  border-color: #6c63ff;
+}
+
+.myaccount-card .btn-primary:hover {
+  background-color: #5950d4;
+  border-color: #5950d4;
+}
+
+.myaccount-card .btn-secondary {
+  background-color: #444;
+  border-color: #444;
+}
+
+.myaccount-card .btn-secondary:hover {
+  background-color: #555;
+  border-color: #555;
+}
+/* Navbar hover effect */
+.nav-hover {
+  transition: all 0.2s ease-in-out;
+}
+
+.nav-hover:hover {
+  color: #6c63ff !important;
+  background-color: rgba(108, 99, 255, 0.1);
+  border-radius: 5px;
+}
+
+.navbar-nav .btn-outline-danger:hover {
+  background-color: #dc3545;
+  color: #fff;
+}

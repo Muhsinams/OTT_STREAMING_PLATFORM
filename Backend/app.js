@@ -63,18 +63,7 @@ app.use('/api', apiRouter);
 
 
 
-// catch 404 and forward to error handler
-// catch 404 and forward to error handler
-// app.use(function(req, res, next) {
-//   res.status(404);
-//   try {
-//     // Try rendering custom 404 page if it exists
-//     res.render('404', { url: req.originalUrl });
-//   } catch (err) {
-//     // Fallback to plain text if 404.ejs is missing
-//     res.send(`404 - Page not found: ${req.originalUrl}`);
-//   }
-// });
+
 
 
 // error handler
